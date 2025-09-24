@@ -1,0 +1,193 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: #f0f0f0;
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+}
+
+#container {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  height: auto;
+  min-height: 300px;
+  overflow: hidden;
+}
+
+#lottie {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: grab;
+  transform-origin: center center;
+  width: 100%;
+  height: 100%;
+}
+
+#top-panel {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 0;
+  width: auto;
+}
+
+#controls {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  width: auto;
+}
+
+#player-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input[type="range"] {
+  width: 300px;
+}
+
+input[type="file"], select, input[type="color"] {
+  font-size: 16px;
+}
+
+button {
+  padding: 6px 14px;
+  font-size: 15px;
+  border: none;
+  background-color: #2196f3;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1976d2;
+}
+
+#frameInfo {
+  font-size: 14px;
+  color: #333;
+}
+
+#infoBox {
+  display: none;
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 1px solid #ccc;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  max-width: 300px;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+#infoBox p {
+  margin: 5px 0;
+}
+
+#playBtn, #pauseBtn, #stopBtn, #resetBtn, #infoBtn, #exportBtn {
+  background: #333;
+}
+
+#exportBtn {
+    background-color: #4CAF50; /* Зелений колір для кнопки експорту */
+}
+#exportBtn:hover {
+    background-color: #45a049;
+}
+
+
+/* --- СТИЛІ ДЛЯ МОДАЛЬНОГО ВІКНА ПРОГРЕСУ --- */
+.modal-hidden {
+  display: none !important;
+}
+
+#progressModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px 40px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.progress-bar-container {
+  width: 300px;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: #2196f3;
+  border-radius: 10px;
+  transition: width 0.2s ease-out;
+  /* Додаємо властивості для анімації фону */
+  background-size: 40px 40px;
+}
+
+/* Новий клас для анімації */
+.progress-bar-animated {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(255, 255, 255, 0.2) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    animation: animate-progress 1s linear infinite;
+}
+
+/* Нові ключові кадри для анімації */
+@keyframes animate-progress {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+
+.cancel-button {
+  margin-top: 15px;
+  background-color: #f44336; /* Червоний колір */
+  font-size: 14px;
+  padding: 8px 16px;
+}
+.cancel-button:hover {
+    background-color: #d32f2f;
+}
