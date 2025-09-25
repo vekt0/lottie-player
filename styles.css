@@ -1,0 +1,411 @@
+:root {
+  --bg-color: #f0f0f0;
+  --panel-bg-color: #fff;
+  --content-bg-color: #fff;
+  --text-color: #333;
+  --text-color-light: #aaa;
+  --border-color: #ddd;
+  --shadow-color: rgba(0,0,0,0.05);
+  --swatch-border: #ccc;
+  --logo-color-accent: #00ddb3;
+  --logo-color-primary: #1a1a1a;
+  --button-bg-color: #f0f0f0;
+  --button-bg-hover: #e0e0e0;
+  --button-icon-color: #555;
+  --button-primary-bg: #4CAF50;
+  --button-primary-hover: #45a049;
+  --button-text-color: #fff;
+  /* --- ЗМІНА ТУТ: Колір іконок тепер темний, щоб його було видно на білому повзунку --- */
+  --switch-icon-color: #2c2c2c;
+}
+
+html.dark-theme {
+  --bg-color: #1a1a1a;
+  --panel-bg-color: #2c2c2c;
+  --content-bg-color: #252525;
+  --text-color: #e0e0e0;
+  --text-color-light: #666;
+  --border-color: #444;
+  --shadow-color: rgba(0,0,0,0.2);
+  --swatch-border: #555;
+  --logo-color-primary: #e7e7e7;
+  --button-bg-color: #3a3a3a;
+  --button-bg-hover: #4a4a4a;
+  --button-icon-color: #e0e0e0;
+  --button-primary-bg: #4CAF50;
+  --button-primary-hover: #5cb85c;
+  --button-text-color: #fff;
+  /* --- ЗМІНА ТУТ: Колір іконок однаковий для обох тем для контрасту з повзунком --- */
+  --switch-icon-color: #2c2c2c;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  font-family: sans-serif;
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#main-layout {
+  display: flex;
+  height: 100vh;
+}
+
+#left-panel {
+  width: 280px;
+  background: var(--panel-bg-color);
+  padding: 20px;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 2px 0 5px var(--shadow-color);
+  box-sizing: border-box;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+#panel-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 20px;
+}
+
+#left-panel label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+#left-panel input[type="file"],
+#left-panel select {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+#theme-switcher-container {
+  margin-top: auto;
+  padding-bottom: 15px;
+  display: flex;
+  justify-content: center; /* Центруємо перемикач */
+  align-items: center;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 26px;
+  display: flex; /* Додано для вирівнювання іконок */
+  align-items: center; /* Додано для вирівнювання іконок */
+  justify-content: space-between; /* Додано для вирівнювання іконок */
+  padding: 0 5px; /* Відступи для іконок */
+}
+
+/* Повзунок тепер знаходиться ПІД іконками */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  z-index: 1; /* Нижній шар */
+}
+
+/* Загальний стиль для іконок */
+.slider svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--switch-icon-color);
+  z-index: 2; /* Іконки тепер на передньому плані */
+  transition: opacity 0.4s ease;
+}
+
+.icon-sun {
+  opacity: 1;
+}
+.icon-moon {
+  opacity: 0.6; /* --- ЗМІНА ТУТ: Збільшено видимість з 0.4 до 0.6 --- */
+}
+
+input:checked + .slider {
+  background-color: #00ddb3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Стан при виборі темної теми */
+input:checked + .slider .icon-sun {
+  opacity: 0.4; /* Зменшуємо до 0.4 для симетрії */
+}
+
+input:checked + .slider .icon-moon {
+  opacity: 1;
+}
+
+#version-info {
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-color-light);
+}
+
+#content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#container {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  min-height: 300px;
+  overflow: hidden;
+  background-color: var(--content-bg-color);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+#lottie {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  cursor: grab;
+  transform-origin: center center;
+  width: 100%;
+  height: 100%;
+}
+
+#controls {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+#player-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#player-controls button {
+  background-color: var(--button-bg-color);
+  color: var(--button-icon-color);
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#player-controls button:hover {
+  background-color: var(--button-bg-hover);
+}
+
+#player-controls button:active {
+  transform: scale(0.95);
+}
+
+#player-controls button svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#exportBtn {
+  background-color: var(--button-primary-bg);
+  border-color: transparent;
+  color: var(--button-text-color);
+}
+
+#exportBtn:hover {
+  background-color: var(--button-primary-hover);
+}
+
+input[type="range"] {
+  width: 300px;
+}
+
+#frameInfo {
+  font-size: 14px;
+}
+
+#color-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+#color-hex-display {
+  font-family: monospace;
+  background-color: var(--bg-color);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  font-size: 14px;
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-color);
+  margin: 0 4px;
+}
+
+#quick-colors {
+  display: flex;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid var(--swatch-border);
+  transition: transform 0.2s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+
+#infoBox {
+  display: none;
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--panel-bg-color);
+  border: 1px solid var(--border-color);
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  max-width: 300px;
+  font-size: 14px;
+}
+
+#infoBox p {
+  margin: 5px 0;
+}
+
+.modal-hidden {
+  display: none !important;
+}
+
+#progressModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--panel-bg-color);
+  padding: 20px 40px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.progress-bar-container {
+  width: 300px;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0%;
+  height: 100%;
+  background-color: #2196f3;
+  border-radius: 10px;
+  transition: width 0.2s ease-out;
+  background-size: 40px 40px;
+}
+
+.progress-bar-animated {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.2),
+      rgba(255, 255, 255, 0.2) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    animation: animate-progress 1s linear infinite;
+}
+
+@keyframes animate-progress {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+.cancel-button {
+  margin-top: 15px;
+  background-color: #f44336;
+  font-size: 14px;
+  padding: 8px 16px;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.cancel-button:hover {
+    background-color: #d32f2f;
+}

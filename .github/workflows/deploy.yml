@@ -1,0 +1,48 @@
+# Назва автоматичного процесу
+name: Deploy to GitHub Pages
+
+on:
+  # Запускати автоматично при оновленні гілки 'main'
+  push:
+    branches: [ "main" ]
+  # Дозволити ручний запуск зі сторінки Actions
+  workflow_dispatch:
+
+# Дозволи, необхідні для публікації на GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Вимикаємо паралельні запуски для одного й того ж оновлення
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  # Єдине завдання: зібрати та опублікувати сайт
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      # Крок 1: Отримуємо код з вашого репозиторію
+      - name: Checkout
+        uses: actions/checkout@v4
+      
+      # Крок 2: Налаштовуємо середовище для публікації
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      
+      # Крок 3: Готуємо файли сайту для публікації
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Завантажуємо все з кореневої теки
+          path: '.'
+          
+      # Крок 4: Публікуємо сайт на GitHub Pages
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
